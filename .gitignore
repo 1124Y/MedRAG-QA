@@ -1,8 +1,10 @@
 __pycache__/
 *.pyc
 venv/
+.venv/
 *.gguf
+models/   
 data/faiss_index/
 data/chunks/
-models/
 *.db
+*.history
