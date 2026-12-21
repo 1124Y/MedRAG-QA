@@ -1,3 +1,4 @@
+from database import save_qa
 from llama_index.core import StorageContext, load_index_from_storage
 from llama_index.core.retrievers import QueryFusionRetriever
 from llama_index.retrievers.bm25 import BM25Retriever
@@ -27,8 +28,9 @@ retriever = QueryFusionRetriever(
 engine = RetrieverQueryEngine.from_args(retriever=retriever, llm=llm)
 
 
-question = "高血压的常用药物有哪些？"
+question = "脚崴了应该怎么办？"
 response = engine.query(question)
+save_qa(question, str(response), response.source_nodes)
 print("【回答】", response)
 print("\n【引用来源】")
 for i, node in enumerate(response.source_nodes, 1):
