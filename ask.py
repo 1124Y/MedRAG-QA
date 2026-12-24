@@ -28,7 +28,7 @@ retriever = QueryFusionRetriever(
 engine = RetrieverQueryEngine.from_args(retriever=retriever, llm=llm)
 
 
-question = "脚崴了应该怎么办？"
+question = "痔疮为什么会复发，怎么预防？"
 response = engine.query(question)
 save_qa(question, str(response), response.source_nodes)
 print("【回答】", response)
